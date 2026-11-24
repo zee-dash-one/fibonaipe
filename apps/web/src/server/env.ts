@@ -28,11 +28,26 @@ const defaults: ServerEnv = {
 };
 
 export function loadServerEnv(overrides?: Partial<ServerEnv>): ServerEnv {
-  return serverEnvSchema.parse({
-    ...defaults,
-    ...readProcessEnv(),
-    ...definedOverrides(overrides),
-  });
+  const explicit = { ...readProcessEnv(), ...definedOverrides(overrides) };
+  const env = serverEnvSchema.parse({ ...defaults, ...explicit });
+  if (env.NODE_ENV === "production") assertProductionEnv(explicit);
+  return env;
+}
+
+/**
+ * Production must never fall back to the built-in test defaults: the secrets are public in the source.
+ * Fails at start with the names of every missing variable.
+ */
+function assertProductionEnv(explicit: Partial<ServerEnv>): void {
+  const missing: string[] = [];
+  if (!explicit.SESSION_SECRET) missing.push("SESSION_SECRET");
+  if (!explicit.CRON_SECRET) missing.push("CRON_SECRET");
+  if (!explicit.PUBLIC_APP_URL) missing.push("PUBLIC_APP_URL");
+  if (explicit.PERSISTENCE_DRIVER !== "postgres") missing.push("PERSISTENCE_DRIVER=postgres");
+  else if (!explicit.DATABASE_URL) missing.push("DATABASE_URL");
+  if (missing.length > 0) {
+    throw new Error(`Invalid production environment. Set: ${missing.join(", ")}`);
+  }
 }
 
 function definedOverrides(overrides?: Partial<ServerEnv>): Partial<ServerEnv> {

@@ -25,6 +25,13 @@ Single entry point. PRDs say what and why; specs say how. Requirement IDs (`RF-*
 | [specs/integrations-and-auth.md](specs/integrations-and-auth.md) | Issue trackers, import and export rules, authentication, credentials. |
 | [specs/operations.md](specs/operations.md) | `npm run verify`, running locally, environment variables, security, deployment and quotas. |
 
+## Guides
+
+| Document | Contents |
+| :--- | :--- |
+| [guides/running.md](guides/running.md) | Step-by-step: run locally and deploy to production. |
+| [guides/deploy-render-supabase.md](guides/deploy-render-supabase.md) | Beginner step-by-step deploy to Render and Supabase, with GitHub Actions cleanup. |
+
 ## Implementation Tasks (for Smaller LLMs)
 
 | Document | Contents |
