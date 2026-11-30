@@ -17,3 +17,14 @@ describe("sprint migration", () => {
     expect(sql).not.toMatch(/create\s+unique\s+index[^;]+where\s+carried_over\s*=\s*false/i);
   });
 });
+
+describe("migration statements", () => {
+  it("splits every migration into real statements, ignoring semicolons in comments", async () => {
+    const { postgresMigrationSql, sqlStatements } = await import("./postgres-persistence.js");
+    const keywords = /^(create|alter|insert|drop|update|delete|comment|do|grant|revoke)\b/i;
+    for (const script of postgresMigrationSql()) {
+      for (const statement of sqlStatements(script)) expect(statement).toMatch(keywords);
+    }
+    expect(sqlStatements("-- a; b\ncreate table t (id int); -- c; d\nselect 1;")).toEqual(["create table t (id int)", "select 1"]);
+  });
+});

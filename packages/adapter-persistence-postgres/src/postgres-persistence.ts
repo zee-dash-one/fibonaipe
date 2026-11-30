@@ -65,8 +65,10 @@ function poolFor(databaseUrl: string): postgres.Sql {
   return created;
 }
 
-function sqlStatements(script: string): string[] {
+/** Splits a migration script into statements. Line comments are dropped first: they may contain ";". */
+export function sqlStatements(script: string): string[] {
   return script
+    .replace(/--[^\r\n]*/g, "")
     .split(";")
     .map((part) => part.trim())
     .filter((part) => part.length > 0);
