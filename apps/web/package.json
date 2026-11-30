@@ -5,7 +5,7 @@
     "type":  "module",
     "scripts":  {
                     "dev":  "vite",
-                    "build":  "vite build \u0026\u0026 vite build --ssr src/server/main.ts --outDir dist/server",
+                    "build":  "vite build \u0026\u0026 vite build --ssr src/server/main.ts --outDir dist/server && node ../../tools/copy-migrations.mjs",
                     "preview":  "vite preview",
                     "start":  "node --env-file-if-exists=../../.env dist/server/main.js"
                 },
