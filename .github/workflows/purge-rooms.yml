@@ -12,6 +12,18 @@ jobs:
           APP_URL: ${{ secrets.APP_URL }}
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
         run: |
+          missing=0
+          if [ -z "$APP_URL" ]; then
+            echo "::error::Set the APP_URL repository Actions secret to the deployed app's public URL."
+            missing=1
+          fi
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::Set the CRON_SECRET repository Actions secret to match the deployed app."
+            missing=1
+          fi
+          if [ "$missing" -ne 0 ]; then
+            exit 1
+          fi
           curl --fail --silent --show-error --max-time 60 -X POST \
             "$APP_URL/api/internal/cron/purge-expired-rooms" \
             -H "x-cron-secret: $CRON_SECRET"

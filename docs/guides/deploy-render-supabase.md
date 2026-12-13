@@ -143,7 +143,7 @@ Guest rooms expire after one hour. A workflow calls the server every 15 minutes 
 2. Click **New repository secret** twice:
    - Name `APP_URL`, value E.
    - Name `CRON_SECRET`, value F.
-3. Open the **Actions** tab, choose **Purge expired rooms**, click **Run workflow**. A green check means it worked. A red X with `403` means `CRON_SECRET` differs from the one on Render; a connection error means `APP_URL` is wrong.
+3. Open the **Actions** tab, choose **Purge expired rooms**, click **Run workflow**. A green check means it worked. If the run reports missing secrets, add both as repository Actions secrets (environment secrets are not available to this workflow). A red X with `403` means `CRON_SECRET` differs from the one on Render; a connection error means `APP_URL` is wrong.
 
 GitHub may delay scheduled runs by several minutes. That does not matter for a one-hour limit.
 
